@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello Backend</title>
+</head>
+<body>
+  <main>
+    <h1>Hello Backend</h1>
+    <button id="btn">Call backend</button>
+    <p id="result" aria-live="polite"></p>
+  </main>
+  <script>
+    document.getElementById('btn').addEventListener('click', async () => {
+      const res = await fetch('/api/hello');
+      const data = await res.json();
+      document.getElementById('result').textContent = data.message;
+    });
+  </script>
+</body>
+</html>
